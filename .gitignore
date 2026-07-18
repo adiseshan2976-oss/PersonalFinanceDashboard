@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Google API secrets
+client_secret.json
+credentials.json
+token.json
+
+# Audio files
+*.wav
+*.mp3
+
+# OS files
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+config/session.json
