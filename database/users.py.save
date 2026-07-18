@@ -1,0 +1,121 @@
+        )
+    )
+
+
+
+def change_password(
+        user_id,
+        new_password
+):
+
+    hashed_password = hash_password(
+        new_password
+    )
+
+
+    execute_query(
+        """
+        UPDATE users
+
+        SET password=?
+
+        WHERE id=?
+
+        """,
+        (
+            hashed_password,
+            user_id
+        )
+
+import sqlite3
+import hashlib
+
+
+DB = "finance.db"
+
+
+def hash_password(password):
+
+    return hashlib.sha256(
+        password.encode()
+    ).hexdigest()
+
+
+
+def create_users_table():
+
+    conn = sqlite3.connect(DB)
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS users
+        (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
+        )
+        """
+    )
+
+    conn.commit()
+    conn.close()
+
+
+
+def create_user(username, password):
+
+    conn = sqlite3.connect(DB)
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        INSERT INTO users
+        (
+            username,
+            password
+        )
+        VALUES (?,?)
+        """,
+        (
+            username,
+            hash_password(password)
+        )
+    )
+
+    conn.commit()
+    conn.close()
+
+
+
+def get_user(username, password):
+
+    conn = sqlite3.connect(DB)
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT id, username, password
+        FROM users
+        WHERE username=?
+        """,
+        (username,)
+    )
+
+    user = cursor.fetchone()
+
+    conn.close()
+
+
+    if user:
+
+        if user[2] == hash_password(password):
+
+            return user
+
+
+    return None
+

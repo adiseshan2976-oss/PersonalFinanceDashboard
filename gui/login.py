@@ -2,9 +2,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 from database.users import get_user
-
 from gui.session import set_user
-
 
 
 class Login(tk.Frame):
@@ -27,7 +25,6 @@ class Login(tk.Frame):
         self.create_widgets()
 
 
-
     def create_widgets(self):
 
         tk.Label(
@@ -35,9 +32,7 @@ class Login(tk.Frame):
             text="Smart Finance Login",
             font=("Arial",24,"bold"),
             bg="#f5f6fa"
-        ).pack(
-            pady=30
-        )
+        ).pack(pady=30)
 
 
         form = tk.Frame(
@@ -48,38 +43,22 @@ class Login(tk.Frame):
         form.pack()
 
 
-
         tk.Label(
             form,
             text="Username",
             bg="#f5f6fa"
-        ).grid(
-            row=0,
-            column=0,
-            pady=10
-        )
+        ).grid(row=0,column=0,pady=10)
 
 
-        self.username = tk.Entry(
-            form
-        )
-
-        self.username.grid(
-            row=0,
-            column=1
-        )
-
+        self.username = tk.Entry(form)
+        self.username.grid(row=0,column=1)
 
 
         tk.Label(
             form,
             text="Password",
             bg="#f5f6fa"
-        ).grid(
-            row=1,
-            column=0,
-            pady=10
-        )
+        ).grid(row=1,column=0,pady=10)
 
 
         self.password = tk.Entry(
@@ -87,11 +66,7 @@ class Login(tk.Frame):
             show="*"
         )
 
-        self.password.grid(
-            row=1,
-            column=1
-        )
-
+        self.password.grid(row=1,column=1)
 
 
         tk.Button(
@@ -99,10 +74,7 @@ class Login(tk.Frame):
             text="Login",
             font=("Arial",14),
             command=self.login
-        ).pack(
-            pady=15
-        )
-
+        ).pack(pady=15)
 
 
         tk.Button(
@@ -116,9 +88,7 @@ class Login(tk.Frame):
     def login(self):
 
         username = self.username.get()
-
         password = self.password.get()
-
 
 
         user = get_user(
@@ -127,15 +97,12 @@ class Login(tk.Frame):
         )
 
 
-        print("LOGIN USER:", user)
-
+        print("LOGIN RESULT:", user)
 
 
         if user:
 
-            set_user(
-                user
-            )
+            set_user(user)
 
 
             messagebox.showinfo(
@@ -145,7 +112,6 @@ class Login(tk.Frame):
 
 
             self.open_dashboard()
-
 
 
         else:

@@ -29,3 +29,19 @@ token.json
 .idea/
 
 config/session.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Database
+*.db
+
+# Secrets
+client_secret.json
+.env
+token.json
+
+# Mac
+.DS_Store
